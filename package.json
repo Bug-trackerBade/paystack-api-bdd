@@ -1,0 +1,15 @@
+{
+  "name": "paystack-api-bdd",
+  "version": "0.1.0",
+  "description": "BDD API regression suite for payment APIs, run against Paystack test mode",
+  "private": true,
+  "scripts": {
+    "test": "cucumber-js",
+    "test:idempotency": "cucumber-js features/idempotency.feature"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "dotenv": "^18.0.10",
+    "playwright": "^1.66.1"
+  }
+}
