@@ -1,6 +1,7 @@
 const { Given, When, Then } = require('@cucumber/cucumber');
 const assert = require('node:assert/strict');
 const { randomUUID } = require('node:crypto');
+const { describe, assertAccepted } = require('../../support/assertions');
 
 async function initialize(world, amount, reference) {
   world.responses.push(await world.send('POST', '/transaction/initialize', {
@@ -9,13 +10,6 @@ async function initialize(world, amount, reference) {
     currency: 'NGN',
     reference,
   }));
-}
-
-const describe = ({ status, body }) => `HTTP ${status}: ${body.message}`;
-
-function assertAccepted(response) {
-  assert.equal(response.status, 200, `transaction was not accepted, ${describe(response)}`);
-  assert.equal(response.body.status, true, `accepted with status false, ${describe(response)}`);
 }
 
 Given('I have a fresh transaction reference', function () {

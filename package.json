@@ -5,7 +5,9 @@
   "private": true,
   "scripts": {
     "test": "cucumber-js",
-    "test:idempotency": "cucumber-js features/idempotency.feature"
+    "test:idempotency": "cucumber-js features/idempotency.feature",
+    "test:declines": "cucumber-js features/declines.feature",
+    "test:refunds": "cucumber-js features/refunds.feature"
   },
   "devDependencies": {
     "@cucumber/cucumber": "^13.3.0",

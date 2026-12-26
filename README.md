@@ -13,8 +13,8 @@ actually stored, not only what the response said.
 | Area | Risk | Status |
 |---|---|---|
 | Duplicate requests | A retry opens a second transaction | Written |
-| Declined payments | A failed payment treated as paid | Planned |
-| Refunds | Refunded totals drift | Planned |
+| Declined payments | A failed payment treated as paid | Written |
+| Refunds | Refunded totals drift | Written |
 
 ## Run it
 
@@ -23,3 +23,9 @@ actually stored, not only what the response said.
 3. `npm test`
 
 The HTML report is written to `reports/report.html`.
+
+## A finding worth knowing
+
+Reusing a transaction reference is rejected, but an identical partial refund sent
+twice is accepted twice in test mode. Code that retries refunds has to check what has
+already been refunded before sending again.
