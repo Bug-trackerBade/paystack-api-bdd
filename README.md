@@ -1,5 +1,7 @@
 # paystack-api-bdd
 
+[![API regression](https://github.com/Bug-trackerBade/paystack-api-bdd/actions/workflows/regression.yml/badge.svg)](https://github.com/Bug-trackerBade/paystack-api-bdd/actions/workflows/regression.yml)
+
 BDD regression checks for payment APIs, written in Gherkin and run with Cucumber and
 Playwright's API client against Paystack **test mode**. No real money moves.
 
@@ -23,6 +25,12 @@ actually stored, not only what the response said.
 3. `npm test`
 
 The HTML report is written to `reports/report.html`.
+
+## Continuous integration
+
+GitHub Actions runs the suite on every push to `main` and every Monday, using a test key
+stored as a repository secret. Each run keeps its HTML report for 30 days: open the run
+and download `cucumber-html-report`.
 
 ## A finding worth knowing
 

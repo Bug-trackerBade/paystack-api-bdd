@@ -1,0 +1,38 @@
+name: API regression
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC, so changes on Paystack's side show up
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run BDD regression suite
+        run: npm test
+        env:
+          PAYSTACK_SECRET_KEY: ${{ secrets.PAYSTACK_SECRET_KEY }}
+
+      - name: Upload HTML report
+        if: always() # the report matters most when the run failed
+        uses: actions/upload-artifact@v7
+        with:
+          name: cucumber-html-report
+          path: reports/
+          retention-days: 30
